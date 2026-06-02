@@ -44,7 +44,13 @@ export default function LoginPage() {
     })
 
     if (error) {
-      setError('E-mail ou senha incorretos.')
+      if (error.message.toLowerCase().includes('confirm')) {
+        setError('Confirme seu e-mail antes de entrar. Verifique sua caixa de entrada.')
+      } else if (error.message.toLowerCase().includes('invalid')) {
+        setError('E-mail ou senha incorretos.')
+      } else {
+        setError(`Erro ao entrar: ${error.message}`)
+      }
       setLoading(false)
       return
     }
